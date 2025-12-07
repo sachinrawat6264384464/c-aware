@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancer Awareness & Support</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<style>
+    h1{
+        color: #e91e63;  /* Nice pink shade */
+    }
+     #btn1{
+     background-color: #e91e63;
+        color: #f6f1f3; 
+        box-shadow: 2px 3px 10px  #f6f4f5;/* Nice pink shade */
+    }
+    #btn1:hover{
+      background: linear-gradient(to right, #9a2956, #f43876, #e97ca8);
+/* Darker pink shade on hover */
+        
+    }
+</style>
+
+<body style="background-color: #f4719d;">
+
+<!-- Banner Section -->
+<section class="text-center  bg-light" style="padding: 30px;">
+    <img src="gg.jpg" width="100% " alt="Cancer Awareness Banner " style="border-radius: 20px;">
+    <h1 class="mt-4  fw-bold">Cancer Awareness & Support</h1>
+    <p class="fs-5 fs-4">Together we can fight Cancer. Early detection saves lives.</p>
+</section>
+
+<!-- Contact Section -->
+<section class="container mt-5">
+    <h2 class="text-center mb-4 text-white"  ><i>Contact Us</i></h2>
+
+    <form class="mx-auto" style="max-width: 500px;">
+        <input type="text" class="form-control mb-3" placeholder="Your Name" style=" box-shadow: 2px 3px 10px  #d3d0d0;" required>
+        <input type="email" class="form-control mb-3" placeholder="Your Email"  style=" box-shadow: 2px 3px 10px  #e2dfdf;" required>
+        <textarea class="form-control mb-3" rows="4" placeholder="Your Message" style=" box-shadow: 2px 3px 10px  #f6f4f5;"></textarea>
+        <button class="btn  w-100" id="btn1">Send Message</button>
+    </form>
+</section>
+
+<!-- Quotes API Section -->
+<section class="container text-center mt-5 p-4 border rounded" style="background-color: #fff0f5; box-shadow: 2px 8px 8px  #d3d0d0 ;">
+    <h3 style="color: #f4719d;">Real-Time Inspirational Quote</h3>
+    <p id="quote" class="fs-4 mt-3">Loading...</p>
+</section>
+
+<script>
+    async function loadQuote() {
+        try {
+            const res = await fetch("https://api.allorigins.win/get?url=https://zenquotes.io/api/random");
+            const data = await res.json();  
+
+            const quoteData = JSON.parse(data.contents);  
+            document.getElementById("quote").innerText = quoteData[0].q;
+
+        } catch (err) {
+            document.getElementById("quote").innerText = "Unable to load quote.";
+        }
+    }
+
+    loadQuote();
+</script>
+
+</body>
+</html>
