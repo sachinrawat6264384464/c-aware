@@ -52,7 +52,7 @@
 <script>
     async function loadQuote() {
         try {
-            const res = await fetch("https://api.allorigins.win/get?url=https://zenquotes.io/api/random");
+            const res = await fetch(APII);
             const data = await res.json();  
 
             const quoteData = JSON.parse(data.contents);  
@@ -68,3 +68,4 @@
 
 </body>
 </html>
+
